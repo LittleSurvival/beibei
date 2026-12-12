@@ -8,6 +8,10 @@ export const gaps = Array.from({ length: Math.floor(latest.day) }, (_, i) => i +
 
 export type Photo = typeof latest;
 
+export function dayLabel(day: number) {
+  return byDay.get(day)?.label ?? `Day ${day}`;
+}
+
 export function photoUrl(photo: Photo) {
   return `${import.meta.env.BASE_URL}photos/${photo.image}`;
 }

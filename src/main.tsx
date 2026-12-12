@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { motion, MotionConfig, useReducedMotion } from 'motion/react';
-import { archive, byDay, gaps, latest, nearby } from './archive';
+import { archive, byDay, dayLabel, gaps, latest, nearby } from './archive';
 import { usePlayback } from './player/usePlayback';
 import type { Effect } from './player/effects';
 import './styles.css';
@@ -87,14 +87,14 @@ function App() {
           animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
           <div className="frame">
             <canvas width={480} height={640} ref={canvas} hidden={!selected}
-              role="img" aria-label={`Day ${day} 的被被照片`} />
+              role="img" aria-label={`${dayLabel(day)} 的被被照片`} />
             {!selected && <div className="frame-message"><small>目前未找到這天的照片</small></div>}
             {selected && status === 'loading' && <div className="frame-message"><small>載入照片中…</small></div>}
             {selected && status === 'buffering' && <span className="buffering" role="status">緩衝中…</span>}
             {selected && status === 'error' && <div className="frame-message"><small>這張照片載入失敗</small></div>}
           </div>
           <figcaption>
-            <strong>Day {day}</strong>
+            <strong>{dayLabel(day)}</strong>
             {selected && <time dateTime={selected.date}>{selected.date}</time>}
           </figcaption>
         </motion.figure>
@@ -109,9 +109,9 @@ function App() {
           <div className="timeline">
             <div className="ticks" aria-hidden="true">{gaps.map((gap) =>
               <i key={gap} style={{ left: `${100 * (gap - 1) / (latest.day - 1)}%` }} />)}</div>
-            <input aria-label="照片時間軸" aria-valuetext={`Day ${day}`} type="range" min="1"
+            <input aria-label="照片時間軸" aria-valuetext={dayLabel(day)} type="range" min="1"
               max={latest.day} step="1" value={Math.floor(day)} onChange={(e) => seek(+e.target.value)} />
-            <div className="range-labels"><span>Day 1</span><span>Day {latest.day}</span></div>
+            <div className="range-labels"><span>Day 1</span><span>{dayLabel(latest.day)}</span></div>
           </div>
           <nav className="photo-links" aria-label="延伸閱讀">
             {selected && (
