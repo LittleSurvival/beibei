@@ -9,13 +9,13 @@
 </p>
 
 <p align="center">
-  <a href="https://littlesurvival.github.io/beibei/?day=1003">
-    <img src="./fangyi-timelapse/photos/day1001-day1100/day1003.jpg" alt="Day 1003 的被被掛在屋簷邊，點圖查看被被觀察日記" width="360" />
+  <a href="https://littlesurvival.github.io/beibei/?day=1004">
+    <img src="./fangyi-timelapse/photos/day1001-day1100/day1004.jpg" alt="Day 1004 的被被掛在屋簷邊，點圖查看被被觀察日記" width="360" />
   </a>
 </p>
 <p align="center">
-  <strong>Day 1003 · 被被還在。</strong><br />
-  2026-12-15 · 攝影紀錄：<a href="https://www.threads.com/@fangyi_0923">芳宜 @fangyi_0923</a>
+  <strong>Day 1004 · 被被還在。</strong><br />
+  2026-12-16 · 攝影紀錄：<a href="https://www.threads.com/@fangyi_0923">芳宜 @fangyi_0923</a>
 </p>
 
 ## 關於這份紀錄
